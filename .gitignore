@@ -1,1 +1,3 @@
 __pycache__/
+# Third-party article texts (VS-001 human corpus): never committed, rebuilt from the manifest
+validation/vs-001/data/human/*.md
