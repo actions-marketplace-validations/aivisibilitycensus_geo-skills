@@ -11,7 +11,9 @@ Code for the pre-registered validation study in [VS-001-protocol.md](../VS-001-p
 | 4 | `check.mjs` | Runs one archived copy of the checker (`checkers/hsc-<version>.cjs`, hash recorded in every row) over the human and AI corpora, exactly as the browser tool does: top-level heading removed, then `parseText` and `analyze`. Writes `data/results/<version>.csv`. | GitHub Actions or locally |
 | 5 | `analyze.py` | Computes every outcome the protocol lists (flag rates with 95% Wilson intervals, per-check rates, AI-style reading bands, AUROC, breakdowns by blog group, length and model) from `data/results/1.5.4.csv` and `data/human/manifest.csv`. Python 3 standard library only: `python3 analyze.py .` | Anywhere |
 
-The human texts are not republished. The manifest links each one to its archived copy.
+The human texts are not republished. The manifest links each one to its archived copy and records the SHA-256 of the Markdown that `fetch.mjs` produced from it, so anyone can rebuild the corpus from the Internet Archive and confirm it is byte for byte the one we checked.
+
+Correction, 2 December 2026, 09:35 UTC: from 4 November to 2 December 2026 this folder did hold the 120 extracted human texts (`data/human/H001.md` to `H120.md`), against the sentence above. They were other publishers' articles and were never ours to license. They are removed from the current tree, and `data/human/*.md` is now ignored, so no workflow run can add them back. The manifest, the per-article results and every number in the interim report are unchanged. The `check` job needs the human corpus on disk: rebuild it from the manifest's `archive_url` column before running it.
 
 ## Checker versions on file
 
